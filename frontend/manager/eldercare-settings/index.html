@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — ElderCare Settings</title>
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="../shared-dashboard.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-background">
+  <div class="bg-overlay"></div>
+  <nav class="dashboard-nav">
+    <div class="brand">Dine Mind</div>
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links">
+      <a href="../menu-editor/index.html">Menu Editor</a>
+      <a href="../eldercare-settings/index.html" class="active">ElderCare Settings</a>
+      <a href="../table-rooms/index.html">Table Rooms</a>
+      <a href="../payments/index.html">Payments &amp; Invoices</a>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log Out</button>
+  </nav>
+ 
+  <main class="page-content">
+    <div class="page-header">
+      <h1>ElderCare Settings</h1>
+    </div>
+    <p class="page-intro">Tick the health tags that apply to each dish. Customers will see a matching badge when it fits their dietary quiz answers.</p>
+ 
+    <div class="table-scroll">
+    <div id="tagTable" class="tag-table"></div>
+    </div>
+  </main>
+ 
+  <script src="../shared-nav.js"></script>
+  <script src="../../shared/js/api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+.page-intro {
+  color: var(--color-subtext);
+  font-size: 14px;
+  margin-top: -12px;
+  margin-bottom: 24px;
+}
+ 
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+ 
+.table-card {
+  background: white;
+  border: 2px solid #E8E0D2;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+ 
+.table-card.active { border-color: var(--color-mint); background: var(--color-mint-light); }
+.table-card.empty { opacity: 0.6; }
+ 
+.table-number {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+ 
+.status-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.status-pill.empty { background: #EFEDE7; color: var(--color-subtext); }
+.status-pill.active { background: var(--color-mint); color: white; }
+.status-pill.ordered { background: #FAEEDA; color: #854F0B; }
+.status-pill.paid { background: #E1F5EE; color: #0F6E56; }
+ 
+.room-code {
+  font-size: 11px;
+  color: var(--color-subtext);
+  font-family: monospace;
+}
+ 
+.empty-state { text-align: center; color: var(--color-subtext); padding: 60px 0; grid-column: 1 / -1; }
+ 
+body.page-background {
+  background-image: url("../../assets/images/manager-bg/table-rooms-page.jpeg");
+}

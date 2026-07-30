@@ -1,0 +1,50 @@
+.page-intro {
+  color: var(--color-subtext);
+  font-size: 14px;
+  margin-top: -12px;
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+ 
+.tag-table {
+  background: white;
+  border: 1px solid #E8E0D2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+ 
+.tag-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 140px);
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid #F2EEE4;
+}
+.tag-row:last-child { border-bottom: none; }
+ 
+.tag-row.header {
+  background: var(--color-mint-light);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-mint);
+}
+ 
+.dish-name { font-weight: 600; font-size: 14px; }
+ 
+.tag-cell { text-align: center; }
+.tag-cell input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-mint);
+  cursor: pointer;
+}
+ 
+.save-hint {
+  font-size: 12px;
+  color: var(--color-subtext);
+  margin-top: 14px;
+}
+ 
+body.page-background {
+  background-image: url("../../assets/images/manager-bg/eldercare-settings-page.jpeg");
+}

@@ -1,0 +1,44 @@
+.summary-pill {
+  background: var(--color-mint-light);
+  color: var(--color-mint);
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+ 
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #E8E0D2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+ 
+.invoice-table th {
+  text-align: left;
+  background: var(--color-mint-light);
+  color: var(--color-mint);
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+}
+ 
+.invoice-table td {
+  padding: 12px 16px;
+  font-size: 14px;
+  border-top: 1px solid #F2EEE4;
+}
+ 
+.invoice-table tbody tr:hover { background: #FBFAF6; }
+ 
+.empty-state {
+  text-align: center;
+  color: var(--color-subtext);
+  padding: 60px 0;
+}
+ 
+body.page-background {
+  background-image: url("../../assets/images/manager-bg/payments.jpeg");
+}

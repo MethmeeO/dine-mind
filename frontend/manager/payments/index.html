@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Payments &amp; Invoices</title>
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="../shared-dashboard.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-background">
+  <div class="bg-overlay"></div>
+  <nav class="dashboard-nav">
+    <div class="brand">Dine Mind</div>
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links">
+      <a href="../menu-editor/index.html">Menu Editor</a>
+      <a href="../eldercare-settings/index.html">ElderCare Settings</a>
+      <a href="../table-rooms/index.html">Table Rooms</a>
+      <a href="../payments/index.html" class="active">Payments &amp; Invoices</a>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log Out</button>
+  </nav>
+ 
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Payments &amp; Invoices</h1>
+      <div class="summary-pill" id="totalRevenue">Total: $0.00</div>
+    </div>
+ 
+    <div class="table-scroll">
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Invoice #</th>
+          <th>Table</th>
+          <th>Subtotal</th>
+          <th>GST (10%)</th>
+          <th>Total</th>
+          <th>Paid At</th>
+        </tr>
+      </thead>
+      <tbody id="invoiceBody"></tbody>
+    </table>
+    </div>
+  </main>
+ 
+  <script src="../shared-nav.js"></script>
+  <script src="../../shared/js/api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

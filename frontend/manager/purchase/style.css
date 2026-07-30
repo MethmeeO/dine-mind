@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+ 
+.purchase-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+ 
+.purchase-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.purchase-header h1 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+.purchase-header p {
+  color: var(--color-subtext);
+  font-size: 14px;
+}
+ 
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+ 
+.plan-card {
+  background: white;
+  border: 1px solid #E8E0D2;
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  position: relative;
+}
+ 
+.plan-card.featured {
+  border: 2px solid var(--color-mint);
+  transform: scale(1.03);
+}
+ 
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-mint);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+ 
+.plan-card h2 {
+  font-size: 17px;
+  margin: 6px 0 10px;
+}
+ 
+.price {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-mint);
+  margin-bottom: 18px;
+}
+.price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-subtext);
+}
+ 
+.plan-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  text-align: left;
+}
+.plan-card li {
+  font-size: 13px;
+  color: var(--color-subtext);
+  padding: 6px 0;
+  border-bottom: 1px solid #F2EEE4;
+}
+.plan-card li::before {
+  content: "✓ ";
+  color: var(--color-mint);
+  font-weight: 700;
+}
+ 
+.plan-btn {
+  width: 100%;
+  background: var(--color-mint);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.plan-btn:hover { opacity: 0.92; }
+ 
+.confirm-box {
+  margin-top: 30px;
+  text-align: center;
+  background: var(--color-mint-light);
+  border-radius: 14px;
+  padding: 20px;
+}
+.confirm-box p { margin: 0 0 14px; font-size: 14px; }
+ 
+.primary-btn {
+  background: var(--color-mint);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+ 
+@media (max-width: 700px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .plan-card.featured { transform: none; }
+}
