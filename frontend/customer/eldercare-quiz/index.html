@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Eldercare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAV BAR ============ -->
+  <nav class="site-nav">
+    <a href="../home/index.html" class="nav-logo">
+      <img src="../../assets/images/home/logo.png" alt="Dine Mind">
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="../home/index.html">Home</a>
+      <a href="../menu/index.html">Menu</a>
+      <a href="../quick-join/index.html">Quick Join</a>
+      <a href="../game/index.html">Game</a>
+      <a href="index.html" class="active">Eldercare</a>
+      <a href="../home/index.html#contact-us">Contact Us</a>
+      <a href="../checkout/index.html">Payment</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="eldercare-hero">
+    <p class="eldercare-eyebrow">Dine Mind Eldercare</p>
+    <h1>Eating well, made simple</h1>
+    <p class="eldercare-sub">Gentle textures, balanced flavors, and dishes chosen with care.</p>
+  </section>
+
+  <!-- ============ MODE SWITCH ============ -->
+  <section class="eldercare-mode-switch">
+    <button class="mode-btn active" id="modeBrowse">Browse Eldercare Menu</button>
+    <button class="mode-btn" id="modeQuiz">Take the 30-Second Quiz</button>
+  </section>
+
+  <!-- ============ BROWSE VIEW ============ -->
+  <section class="eldercare-view" id="browseView">
+    <div class="eldercare-filter-pills">
+      <button class="ec-pill" data-tag="low-sodium">Low Sodium</button>
+      <button class="ec-pill" data-tag="low-sugar">Low Sugar</button>
+      <button class="ec-pill" data-tag="diabetic-friendly">Diabetic Friendly</button>
+      <button class="ec-pill" data-tag="eldercare">Soft &amp; Easy to Chew</button>
+    </div>
+    <div class="eldercare-grid" id="browseGrid"></div>
+  </section>
+
+  <!-- ============ QUIZ VIEW ============ -->
+  <section class="eldercare-view" id="quizView" style="display:none;">
+    <form class="quiz-card" id="quizForm">
+      <h2>A few quick questions</h2>
+      <p class="quiz-sub">This helps us point you to dishes that suit you best — nothing here is medical advice.</p>
+
+      <label class="quiz-question">
+        <input type="checkbox" id="q-sodium">
+        Do you need to watch your sodium (salt) intake?
+      </label>
+      <label class="quiz-question">
+        <input type="checkbox" id="q-sugar">
+        Do you need to watch your sugar intake?
+      </label>
+      <label class="quiz-question">
+        <input type="checkbox" id="q-diabetic">
+        Are you managing diabetes?
+      </label>
+      <label class="quiz-question">
+        <input type="checkbox" id="q-soft">
+        Do you prefer softer, easier-to-chew textures?
+      </label>
+
+      <button type="submit" class="btn-quiz-submit">Show My Recommendations</button>
+    </form>
+
+    <div class="quiz-results" id="quizResults" style="display:none;">
+      <h3 id="quizResultsHeading">Recommended for you</h3>
+      <div class="eldercare-grid" id="quizGrid"></div>
+      <button class="btn-retake" id="retakeQuiz">Retake the quiz</button>
+    </div>
+  </section>
+
+  <!-- ============ ITEM DETAIL MODAL (shared look with Menu page) ============ -->
+  <div class="item-modal" id="itemModal" aria-hidden="true">
+    <div class="item-modal-backdrop" id="itemModalBackdrop"></div>
+    <div class="item-modal-panel">
+      <button class="item-modal-close" id="itemModalClose" aria-label="Close">&times;</button>
+      <div class="item-modal-media"><img id="itemModalImg" src="" alt=""></div>
+      <div class="item-modal-body">
+        <p class="item-modal-category" id="itemModalCategory"></p>
+        <h2 id="itemModalName"></h2>
+        <p class="item-modal-desc" id="itemModalDesc"></p>
+        <div class="item-modal-ingredients">
+          <h3>Ingredients</h3>
+          <ul id="itemModalIngredientList"></ul>
+        </div>
+        <p class="item-modal-portion" id="itemModalPortion"></p>
+        <div class="item-modal-footer">
+          <span class="item-modal-price" id="itemModalPrice"></span>
+          <button class="btn-add-cart" id="itemModalAddCart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact-us">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="../home/index.html">Home</a>
+        <a href="../menu/index.html">Menu</a>
+        <a href="../game/index.html">Game</a>
+      </div>
+      <div class="footer-col">
+        <h3>For Guests</h3>
+        <a href="../quick-join/index.html">Quick Join</a>
+        <a href="index.html">Eldercare Menu</a>
+        <a href="../bill-split/index.html">Split the Bill</a>
+      </div>
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <a href="../home/index.html#contact-us">Our Story</a>
+        <a href="../home/index.html#contact-us">Contact Us</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-newsletter">
+        <p>Get the latest from Dine Mind</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Enter your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <img class="footer-logo" src="../../assets/images/home/logo.png" alt="Dine Mind logo">
+      <p>&copy; 2026 Dine Mind. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

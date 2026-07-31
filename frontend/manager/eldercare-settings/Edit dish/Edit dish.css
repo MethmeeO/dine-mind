@@ -1,0 +1,64 @@
+body.page-background {
+  background-image: url('../../../assets/images/manager-bg/menu-editor-bg.jpeg');
+}
+
+.page-content.narrow {
+  max-width: 560px;
+}
+
+.back-link {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+.back-link:hover { opacity: 1; text-decoration: underline; }
+
+.page-content h1 {
+  font-family: var(--font-heading);
+  color: white;
+  margin: 0 0 20px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.form-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  color: var(--color-ink);
+}
+.form-card label:first-of-type { margin-top: 0; }
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #E8E0D2;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  outline: 2px solid var(--color-mint);
+  border-color: var(--color-mint);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.form-actions a.secondary-btn { text-decoration: none; text-align: center; }

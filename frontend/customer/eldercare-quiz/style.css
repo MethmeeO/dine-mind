@@ -1,0 +1,776 @@
+/* frontend/pages/menu/style.css
+   Pulls colors from variables.css: --color-mint (gold), --color-ink (near-black),
+   --color-cream / --color-mint-light (off-white), --color-subtext (grey). */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* ============ NAV BAR ============ */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-ink);
+  padding: 14px 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-logo img {
+  height: 60px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--color-cream);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-mint);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-cream);
+}
+
+@media (max-width: 720px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-ink);
+    flex-direction: column;
+    padding: 16px 32px;
+    gap: 16px;
+  }
+  .nav-links.open { display: flex; }
+}
+
+/* ============ FOOTER ============ */
+.site-footer {
+  background: var(--color-mint-light);
+  padding: 48px 32px 24px;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.footer-col a {
+  color: var(--color-subtext);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-col a:hover { color: var(--color-mint); }
+
+.footer-newsletter {
+  flex: 1;
+  min-width: 240px;
+}
+
+.footer-newsletter p { margin: 0 0 10px; font-size: 14px; }
+
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #e4ddc9;
+  border-radius: 999px;
+  font-family: var(--font-body);
+}
+
+.newsletter-form button {
+  background: var(--color-ink);
+  color: var(--color-mint);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer-fineprint {
+  font-size: 11px;
+  color: var(--color-subtext);
+  margin-top: 10px;
+}
+
+.footer-fineprint a { color: var(--color-subtext); text-decoration: underline; }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #e4ddc9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom .footer-logo {
+  height: 32px;
+  width: auto;
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  color: var(--color-subtext);
+  margin: 0;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============ MENU HERO ============ */
+.menu-hero {
+  position: relative;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+
+.menu-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.menu-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26,26,26,0.2) 0%, rgba(26,26,26,0.85) 100%);
+}
+
+.menu-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--color-cream);
+  padding: 0 20px;
+}
+
+.menu-hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: var(--color-mint);
+  margin: 0 0 6px;
+}
+
+.menu-hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  margin: 0 0 8px;
+}
+
+.menu-hero-sub {
+  margin: 0;
+  color: var(--color-mint-light);
+  font-size: 14px;
+}
+
+/* ============ FILTER BAR ============ */
+.menu-filters {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 8px;
+}
+
+.menu-search input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid #e4ddc9;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+}
+
+.menu-search input:focus {
+  border-color: var(--color-mint);
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 10px;
+}
+
+.menu-tab {
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-tab.active,
+.menu-tab:hover {
+  background: var(--color-ink);
+  color: var(--color-mint);
+}
+
+.menu-diet-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.diet-pill {
+  border: 1px dashed var(--color-mint);
+  background: var(--color-mint-light);
+  color: var(--color-ink);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diet-pill.active {
+  background: var(--color-mint);
+  color: var(--color-ink);
+  border-style: solid;
+}
+
+/* ============ MENU GRID ============ */
+.menu-grid-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px 60px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.menu-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.menu-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-ink);
+}
+
+.menu-card-body {
+  padding: 14px 16px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.menu-card-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--color-mint-light);
+  color: var(--color-subtext);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.menu-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.menu-card-desc {
+  font-size: 13px;
+  color: var(--color-subtext);
+  margin: 0 0 12px;
+  flex: 1;
+}
+
+.menu-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-card-price {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.menu-card-view {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-mint);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--color-subtext);
+}
+
+/* ============ ITEM DETAIL MODAL ============ */
+.item-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+
+.item-modal.open {
+  display: block;
+}
+
+.item-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.item-modal-panel {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 5vh auto;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-radius: 18px;
+  padding-bottom: 8px;
+}
+
+.item-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--color-cream);
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 3;
+  line-height: 1;
+}
+
+.item-modal-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.item-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-modal-body {
+  padding: 20px 26px 8px;
+}
+
+.item-modal-category {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: var(--color-mint);
+  margin: 0 0 6px;
+}
+
+.item-modal-body h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+.item-modal-desc {
+  font-size: 14px;
+  color: #cfcfc9;
+  margin: 0 0 18px;
+}
+
+/* Ingredient list — mirrors the Figma "ingredient breakdown" card:
+   thin gold divider under each line, name left, amount right. */
+.item-modal-ingredients h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--color-mint);
+  margin: 0 0 8px;
+}
+
+.item-modal-ingredients ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.item-modal-ingredients li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dotted rgba(255,255,255,0.28);
+  font-size: 13px;
+}
+
+.item-modal-ingredients li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-mint);
+  flex-shrink: 0;
+}
+
+.item-modal-ingredients li span:first-child {
+  flex: 1;
+}
+
+.item-modal-ingredients li span:last-child {
+  color: var(--color-mint-light);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.item-modal-portion {
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-mint);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 4px 0 16px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255,255,255,0.2);
+}
+
+.item-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.item-modal-price {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-mint);
+}
+
+.btn-add-cart {
+  background: var(--color-mint);
+  color: var(--color-ink);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-add-cart:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 640px) {
+  .item-modal-panel {
+    margin: 0;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* ============ ELDERCARE HERO ============ */
+.eldercare-hero {
+  text-align: center;
+  padding: 48px 20px 20px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.eldercare-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: var(--color-mint);
+  margin: 0 0 8px;
+}
+
+.eldercare-hero h1 {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.eldercare-sub {
+  color: var(--color-mint-light);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ============ MODE SWITCH ============ */
+.eldercare-mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.2s, color 0.2s, box-shadow 0.3s;
+}
+
+.mode-btn.active {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+  color: var(--color-ink);
+  box-shadow: 0 0 18px rgba(201,162,39,0.5);
+}
+
+/* ============ FILTER PILLS ============ */
+.eldercare-filter-pills {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ec-pill {
+  border: 1px dashed var(--color-mint);
+  background: var(--color-mint-light);
+  color: var(--color-ink);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ec-pill.active {
+  background: var(--color-mint);
+  border-style: solid;
+}
+
+/* ============ GRID (shared card look with Menu) ============ */
+.eldercare-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 20px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+/* ============ QUIZ CARD ============ */
+.quiz-card {
+  max-width: 520px;
+  margin: 10px auto 60px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle gold "shine" sweep across the card, drawing the eye to this special feature */
+.quiz-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(201,162,39,0.18), transparent);
+  animation: shineSweep 4s ease-in-out infinite;
+}
+
+@keyframes shineSweep {
+  0%   { left: -60%; }
+  50%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+.quiz-card h2 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin: 0 0 8px;
+  position: relative;
+}
+
+.quiz-sub {
+  font-size: 13px;
+  color: var(--color-subtext);
+  margin: 0 0 20px;
+  position: relative;
+}
+
+.quiz-question {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-mint-light);
+  cursor: pointer;
+  position: relative;
+}
+
+.quiz-question input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-mint);
+}
+
+.btn-quiz-submit {
+  margin-top: 22px;
+  width: 100%;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  border: none;
+  padding: 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+}
+
+.btn-quiz-submit:hover { filter: brightness(1.05); }
+
+.quiz-results {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 20px;
+  text-align: center;
+}
+
+.quiz-results h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  margin: 20px 0 4px;
+}
+
+.btn-retake {
+  background: none;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}

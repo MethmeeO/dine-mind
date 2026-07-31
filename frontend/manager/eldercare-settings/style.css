@@ -1,0 +1,65 @@
+body.page-background {
+  background-image: url('../../assets/images/manager-bg/home-bg.jpeg');
+}
+
+.home-nav {
+  background: rgba(255,255,255,0.94) !important;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  height: 60px;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  color: white;
+  font-size: 64px;
+  margin: 0;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.hero-slogan {
+  color: var(--color-mint-light);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 6px 0 22px;
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.85);
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 32px;
+}
+
+.hero-btn {
+  background: var(--color-mint);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 12px;
+}
+.hero-btn:hover { opacity: 0.92; }

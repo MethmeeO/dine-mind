@@ -1,0 +1,430 @@
+/* ===========================================================
+   Dine Mind — Mint Match game
+   Dark background, mint accent (matches variables.css brand)
+   =========================================================== */
+
+/* ---------- Nav bar (same as home page, for consistency) ---------- */
+.site-nav {
+  background: #141414;
+  border-bottom: 1px solid rgba(201,162,39,0.25);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 60px;
+  width: 80px;
+
+}
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+.nav-links a {
+  color: #D8D2C6;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-mint);
+  border-bottom-color: var(--color-mint);
+}
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: #FFFDF8;
+}
+@media (max-width: 760px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #141414;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .nav-links.open { max-height: 300px; }
+  .nav-links a {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0;
+  }
+  .nav-links a.active, .nav-links a:hover { border-bottom-color: rgba(255,255,255,0.08); }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: radial-gradient(120% 90% at 30% 0%, #1E2A24 0%, #12100F 65%);
+  color: #FFFDF8;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* ---------- Header ---------- */
+.game-header {
+  text-align: center;
+  padding: 28px 20px 10px;
+}
+.brand-badge {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #D8CFC5;
+  margin-bottom: 10px;
+}
+.game-header h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 30px;
+  margin: 0 0 4px;
+  color: var(--color-mint);
+}
+.tagline { margin: 0; font-size: 13px; color: #C9C2B8; }
+
+/* ---------- Mode switch ---------- */
+.mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 6px;
+}
+.mode-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #EDE7DF;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 20px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.mode-btn.active {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+  color: #0E1512;
+}
+
+/* ---------- Layout ---------- */
+.game-layout {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 20px 0;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- Board panel ---------- */
+.board-panel {
+  flex: 1 1 380px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.solo-scoreboard {
+  display: flex;
+  gap: 26px;
+  margin-bottom: 16px;
+}
+.stat { text-align: center; }
+.stat-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--color-mint);
+}
+.stat-label {
+  display: block;
+  font-size: 10px;
+  color: #B9B2A8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  perspective: 800px;
+  position: relative;
+}
+
+/* Shown in Group Match mode before "Start Group Match" is pressed — makes
+   it visually obvious the board isn't clickable yet, instead of cards just
+   silently doing nothing when tapped. */
+.board.board-locked { opacity: 0.35; pointer-events: none; }
+.board.board-locked::after {
+  content: "Press \"Start Group Match\" to begin →";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-mint);
+  background: rgba(0,0,0,0.6);
+  padding: 12px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%; /* classic technique to force a square box — works everywhere, unlike aspect-ratio which some older phone browsers don't support */
+  cursor: pointer;
+}
+.card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(.2,.9,.25,1);
+}
+.card.flipped .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  font-size: 26px;
+}
+.card-back {
+  background: #EFE9DE;
+  color: #A99A88;
+  font-size: 20px;
+}
+.card-front {
+  background: #FFFDF8;
+  color: #2C2C2A;
+  transform: rotateY(180deg);
+  box-shadow: inset 0 0 0 2px var(--color-mint);
+}
+.card.matched .card-front {
+  background: var(--color-mint-light);
+  box-shadow: inset 0 0 0 2px var(--color-mint);
+  opacity: 0.85;
+}
+.card.wrong .card-back {
+  animation: shakeCard 0.35s ease;
+}
+@keyframes shakeCard {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.play-btn {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #FFFDF8;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 11px 40px;
+  border-radius: 22px;
+  cursor: pointer;
+}
+.play-btn:hover { background: rgba(255,255,255,0.18); }
+
+/* ---------- War panel ---------- */
+.war-panel {
+  flex: 0 1 260px;
+  background: #FFFDF8;
+  color: #2C2C2A;
+  border-radius: 16px;
+  padding: 18px;
+  display: none;
+}
+.war-panel.visible { display: block; }
+
+.war-panel h2 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  margin: 0 0 2px;
+}
+.war-sub {
+  font-size: 11px;
+  color: var(--color-mint);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.team-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.team-chip {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 0;
+  border-radius: 10px;
+  color: white;
+}
+.team-a-chip { background: #2D9CDB; }
+.team-b-chip { background: #E85D75; }
+
+.team-members {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.member-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11px;
+  color: white;
+  flex-shrink: 0;
+}
+.member-name { line-height: 1.2; color: #4A4842; }
+
+.team-scores {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.team-score-box {
+  flex: 1;
+  text-align: center;
+  background: var(--color-mint-light);
+  border-radius: 10px;
+  padding: 8px 0;
+}
+.team-score-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--color-mint);
+}
+.team-score-label { font-size: 10px; color: #6B6A63; }
+
+.turn-indicator {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  color: #4A4842;
+}
+
+.start-group-btn {
+  width: 100%;
+  background: var(--color-mint);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.start-group-btn:hover { opacity: 0.92; }
+.start-group-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Win modal ---------- */
+.win-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,8,7,0.75);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 20px;
+}
+.win-modal.visible { display: flex; }
+.win-card {
+  background: #FFFDF8;
+  color: #2C2C2A;
+  border-radius: 18px;
+  padding: 30px 26px;
+  text-align: center;
+  max-width: 300px;
+}
+.win-card h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin: 0 0 10px;
+  color: var(--color-mint);
+}
+.win-card p { font-size: 13px; color: #6B6A63; margin: 0 0 18px; }
+.win-card .play-btn {
+  background: var(--color-mint);
+  border: none;
+  color: white;
+  margin-top: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 460px) {
+  .board { max-width: 300px; }
+  .war-panel { flex-basis: 100%; max-width: 360px; }
+}

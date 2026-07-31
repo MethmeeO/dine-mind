@@ -1,0 +1,135 @@
+/* ===========================================================
+   Dine Mind — Shared site navigation bar AND logo sizing.
+
+   THIS is now the ONLY copy of the nav bar's CSS, and also the ONLY
+   place that sets logo size (both the nav bar logo and the footer
+   logo) — every page links to this file instead of having its own
+   pasted-in version. That's what was causing the nav bar AND the logo
+   to look a different size on different pages (each copy had quietly
+   drifted out of sync with the others).
+
+   Required HTML structure on every page:
+
+     <nav class="site-nav">
+       <div class="nav-inner">
+         <a href="..." class="nav-logo">
+           <img src="PATH/TO/assets/images/home/logo.png" alt="Dine Mind">
+         </a>
+         <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+           <span></span><span></span><span></span>
+         </button>
+         <div class="nav-links" id="navLinks">
+           <a href="...">Home</a>
+           <a href="...">Menu</a>
+           ...
+         </div>
+       </div>
+     </nav>
+
+   Logo path depth: customer/* and manager/* pages are both 2 folders
+   deep from frontend/, so "../../assets/images/home/logo.png" is
+   correct from any of them. If a logo shows blank/broken specifically
+   on one page, it's almost always this path being wrong for that
+   page's folder depth — check it first before anything else.
+   =========================================================== */
+
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  position: relative;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav {
+  background: #141414;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 48px;
+  width: auto;
+}
+
+/* ---------- Footer logo ----------
+   Same idea as the nav logo above — one fixed size, defined here only,
+   so every page's footer logo matches instead of drifting like the nav
+   bar did. If a page's footer sits on a light background, this still
+   works since it's just sizing (no color filter applied here). */
+.footer-logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+}
+.nav-links a {
+  color: #D8D2C6;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-mint);
+  border-bottom-color: var(--color-mint);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: #FFFDF8;
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #141414;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .nav-links.open { max-height: 340px; }
+  .nav-links a {
+    padding: 14px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+  }
+  .nav-links a.active,
+  .nav-links a:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+}

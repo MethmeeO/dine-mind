@@ -1,0 +1,88 @@
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.dish-card {
+  background: white;
+  border: 1px solid #E8E0D2;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.dish-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.dish-card .meal-tag {
+  display: inline-block;
+  background: var(--color-mint-light);
+  color: var(--color-mint);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.dish-card p {
+  font-size: 13px;
+  color: var(--color-subtext);
+  margin: 6px 0;
+  min-height: 34px;
+}
+
+.dish-card .price {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.dish-card .card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dish-card .card-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #E8E0D2;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dish-card .card-actions .delete-btn {
+  color: #B3261E;
+  border-color: #F3D3D1;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--color-subtext);
+  padding: 60px 0;
+}
+
+body.page-background {
+  background-image: url("../../assets/images/manager-bg/menu-editor-bg.jpeg");
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-actions a { text-decoration: none; }
+
+.modal-hint {
+  font-size: 13px;
+  color: var(--color-subtext);
+  margin: -6px 0 4px;
+}

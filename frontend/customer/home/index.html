@@ -5,205 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dine Mind — Scan. Order. Savour.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/styles/variables.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/styles/nav.css">
 </head>
 <body>
 
+  <!-- ============ PAGE-WIDE BACKGROUND ============ -->
+  <img class="page-bg-photo" src="../../assets/images/home/layout.jpg" alt="">
+  <div class="page-bg-wash"></div>
+
   <!-- ============ NAV BAR ============ -->
   <nav class="site-nav">
-    <a href="index.html" class="nav-logo">
-      <!-- Uses your one logo.png file — a CSS filter (in style.css) forces
-           it to render white/light here since this nav bar is dark. If your
-           logo has multiple colors (not just one dark tone), this filter
-           trick can look a bit flat/washed-out — tell me and I'll switch
-           back to a two-file approach instead. -->
-      <img src="../../assets/images/home/logo.png" alt="Dine Mind">
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html" class="active">Home</a>
-      <a href="../menu/index.html">Menu</a>
-      <a href="../quick-join/index.html">Quick Join</a>
-      <a href="../game/index.html">Game</a>
-      <a href="../eldercare-quiz/index.html">Eldercare</a>
-      <a href="#contact-us">Contact Us</a>
-      <a href="../checkout/index.html">Payment</a>
+    <div class="nav-inner">
+      <a href="../home/index.html" class="nav-logo">
+        <img src="../../assets/images/home/logo.png" alt="Dine Mind">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../home/index.html" class="active">Home</a>
+        <a href="../menu/index.html">Menu</a>
+        <a href="../quick-join/index.html">Quick Join</a>
+        <a href="../game/index.html">Game</a>
+        <a href="../eldercare-quiz/index.html">Eldercare</a>
+        <a href="#contact-us">Contact Us</a>
+        <a href="../checkout/index.html">Payment</a>
+      </div>
     </div>
   </nav>
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <!-- Background texture/layout image behind everything else in the hero.
-         frontend/assets/images/home/layout.jpg -->
-    <img class="hero-layout-bg" src="../../assets/images/home/layout.jpg" alt="">
     <div class="hero-fade-bg"></div>
 
-    <!-- Floating food cutouts — each flies/falls in on its own path.
-         These need TRANSPARENT PNG cutouts (not square photos) to look right:
-         frontend/assets/images/home/food-pancakes.png
-         frontend/assets/images/home/food-bowl.png
-         frontend/assets/images/home/food-berries.png -->
-    <img class="food-piece food-pancakes" src="../../assets/images/home/food-pancakes.png" alt="Stack of pancakes with berries and syrup">
-    <img class="food-piece food-bowl" src="../../assets/images/home/food-bowl.png" alt="Bowl of fried egg and rice bowl">
-    <img class="food-piece food-berries" src="../../assets/images/home/food-berries.png" alt="Bowl of fresh raspberries">
+    <div class="hero-inner">
+      <img class="food-piece food-pancakes" src="../../assets/images/home/food-pancakes.png" alt="Stack of pancakes with berries and syrup">
+      <img class="food-piece food-bowl" src="../../assets/images/home/food-bowl.png" alt="Bowl of fried egg and rice bowl">
+      <img class="food-piece food-berries" src="../../assets/images/home/food-berries.png" alt="Bowl of fresh raspberries">
 
-    <div class="hero-content">
-      <h1 class="hero-title">
-        <span class="reveal-line"><span>Scan.</span></span>
-        <span class="reveal-line"><span>Order.</span></span>
-        <span class="reveal-line"><span>Savour.</span></span>
-      </h1>
-      <a href="../menu/index.html" class="btn-view-menu reveal-pop">View Menu</a>
-      <p class="hero-subtext reveal-fade">Skip the wait.<br>Order straight from your phone &amp;<br>watch your fresh favourites hit the table.</p>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Dine Mind</span>
+        <h1 class="hero-title">
+          <span class="reveal-line"><span>Scan.</span></span>
+          <span class="reveal-line"><span>Order.</span></span>
+          <span class="reveal-line"><span>Savour.</span></span>
+        </h1>
+        <a href="../menu/index.html" class="btn-view-menu reveal-pop">View Menu</a>
+        <p class="hero-subtext reveal-fade">Skip the wait.<br>Order straight from your phone &amp;<br>watch your fresh favourites hit the table.</p>
+      </div>
+
+      <button class="scroll-cue reveal-fade" aria-label="Scroll down">&#8964;</button>
     </div>
-
-    <button class="scroll-cue reveal-fade" aria-label="Scroll down">&#8964;</button>
   </section>
 
   <!-- ============ FEATURES ============ -->
   <section class="feature-flow">
-    <!-- Decorative gold connector line threading down through the 4 features.
-         Purely visual — coordinates tuned to a ~400px-wide mobile viewport
-         (this site's target width); it scales with the section via viewBox.
-         Color is hardcoded (not var()) since CSS vars aren't fully reliable
-         inside SVG presentation attributes — update here too if the brand
-         gold in variables.css ever changes. -->
-    <svg class="feature-flow-path" viewBox="0 0 400 940" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M100,115 C 250,150 250,300 300,345 S 150,500 100,575 S 250,750 300,805"
-            fill="none" stroke="#C9A227" stroke-width="2" opacity="0.6"/>
-      <circle cx="100" cy="115" r="5" fill="#C9A227" opacity="0.85"/>
-      <circle cx="300" cy="345" r="5" fill="#C9A227" opacity="0.85"/>
-      <circle cx="100" cy="575" r="5" fill="#C9A227" opacity="0.85"/>
-      <circle cx="300" cy="805" r="5" fill="#C9A227" opacity="0.85"/>
-    </svg>
+    <div class="feature-flow-inner">
+      <div class="section-heading">
+        <span class="section-eyebrow">Explore</span>
+        <h2>Everything Dine Mind Does</h2>
+      </div>
 
-    <a href="../quick-join/index.html" class="feature-row reveal-up">
-      <div class="feature-circle">
-        <!-- frontend/assets/images/home/card-group.png -->
-        <img src="../../assets/images/home/card-group.png" alt="A group of friends ordering together at a table">
-      </div>
-      <div class="feature-copy">
-        <h2>Quick Join</h2>
-        <p class="feature-sub">A group of people can come and get the table started together</p>
-        <p class="feature-desc">Everyone scans in, everyone sees the same cart — order as a table, not one by one.</p>
-        <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
-      </div>
-    </a>
+      <div class="feature-rows">
+        <!-- Mobile road (narrow serpentine, tuned for stacked ~400px-wide cards) -->
+        <svg class="feature-flow-path feature-flow-path-mobile" viewBox="0 0 400 940" preserveAspectRatio="none" aria-hidden="true">
+          <path class="road-shadow" d="M100,115 C 250,150 250,300 300,345 S 150,500 100,575 S 250,750 300,805" />
+          <path class="road-base"   d="M100,115 C 250,150 250,300 300,345 S 150,500 100,575 S 250,750 300,805" />
+          <path class="road-center" d="M100,115 C 250,150 250,300 300,345 S 150,500 100,575 S 250,750 300,805" />
+          <g class="road-pin" transform="translate(100,115)"><circle class="road-pin-glow" r="22"/><circle r="13"/><text y="4">1</text></g>
+          <g class="road-pin" transform="translate(300,345)"><circle class="road-pin-glow" r="22"/><circle r="13"/><text y="4">2</text></g>
+          <g class="road-pin" transform="translate(100,575)"><circle class="road-pin-glow" r="22"/><circle r="13"/><text y="4">3</text></g>
+          <g class="road-pin" transform="translate(300,805)"><circle class="road-pin-glow" r="22"/><circle r="13"/><text y="4">4</text></g>
+        </svg>
 
-    <a href="../game/index.html" class="feature-row reverse reveal-up">
-      <div class="feature-circle">
-        <!-- frontend/assets/images/home/card-game.png -->
-        <img src="../../assets/images/home/card-game.png" alt="Hands playing the Dine Mind matching game on a phone">
-      </div>
-      <div class="feature-copy">
-        <h2>Game</h2>
-        <p class="feature-sub">Play the memory-card matching game while you wait</p>
-        <p class="feature-desc">Solo, or challenge the whole table in Group War Mode.</p>
-        <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
-      </div>
-    </a>
+        <!-- Desktop road — coordinates matched to the alternating left/right
+             circle positions of the 4 feature-rows at a 1160px-wide layout -->
+        <svg class="feature-flow-path feature-flow-path-desktop" viewBox="0 0 1160 940" preserveAspectRatio="none" aria-hidden="true">
+          <path class="road-shadow" d="M115,163 C 500,200 700,280 1040,340 S 500,470 115,590 S 700,760 1040,850" />
+          <path class="road-base"   d="M115,163 C 500,200 700,280 1040,340 S 500,470 115,590 S 700,760 1040,850" />
+          <path class="road-center" d="M115,163 C 500,200 700,280 1040,340 S 500,470 115,590 S 700,760 1040,850" />
+          <g class="road-pin" transform="translate(115,163)"><circle class="road-pin-glow" r="25"/><circle r="15"/><text y="5">1</text></g>
+          <g class="road-pin" transform="translate(1040,340)"><circle class="road-pin-glow" r="25"/><circle r="15"/><text y="5">2</text></g>
+          <g class="road-pin" transform="translate(115,590)"><circle class="road-pin-glow" r="25"/><circle r="15"/><text y="5">3</text></g>
+          <g class="road-pin" transform="translate(1040,850)"><circle class="road-pin-glow" r="25"/><circle r="15"/><text y="5">4</text></g>
+        </svg>
 
-    <a href="../eldercare-quiz/index.html" class="feature-row reveal-up">
-      <div class="feature-circle">
-        <!-- frontend/assets/images/home/card-adults.png -->
-        <img src="../../assets/images/home/card-adults.png" alt="An older couple viewing the eldercare-friendly menu on their phones">
-      </div>
-      <div class="feature-copy">
-        <h2>Adults</h2>
-        <p class="feature-sub">Simpler layout &amp; special dietary tools for elderly guests</p>
-        <ul class="card-taglist">
-          <li>Eldercare</li>
-          <li>Low Sodium</li>
-          <li>Low Sugar</li>
-        </ul>
-        <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
-      </div>
-    </a>
+        <a href="../quick-join/index.html" class="feature-row reveal-up">
+          <div class="feature-circle">
+            <img src="../../assets/images/home/card-group.png" alt="A group of friends ordering together at a table">
+          </div>
+          <div class="feature-copy">
+            <h2>Quick Join</h2>
+            <p class="feature-sub">A group of people can come and get the table started together</p>
+            <p class="feature-desc">Everyone scans in, everyone sees the same cart — order as a table, not one by one.</p>
+            <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+        </a>
 
-    <a href="#" class="feature-row reverse reveal-up">
-      <div class="feature-circle">
-        <!-- frontend/assets/images/home/card-find.png -->
-        <img src="../../assets/images/home/card-find.png" alt="Woman using her phone to find a nearby Dine Mind restaurant">
+        <a href="../game/index.html" class="feature-row reverse reveal-up">
+          <div class="feature-circle">
+            <img src="../../assets/images/home/card-game.png" alt="Hands playing the Dine Mind matching game on a phone">
+          </div>
+          <div class="feature-copy">
+            <h2>Game</h2>
+            <p class="feature-sub">Play the memory-card matching game while you wait</p>
+            <p class="feature-desc">Solo, or challenge the whole table in Group War Mode.</p>
+            <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a href="../eldercare-quiz/index.html" class="feature-row reveal-up">
+          <div class="feature-circle">
+            <img src="../../assets/images/home/card-adults.png" alt="An older couple viewing the eldercare-friendly menu on their phones">
+          </div>
+          <div class="feature-copy">
+            <h2>Adults</h2>
+            <p class="feature-sub">Simpler layout &amp; special dietary tools for elderly guests</p>
+            <ul class="card-taglist">
+              <li>Eldercare</li>
+              <li>Low Sodium</li>
+              <li>Low Sugar</li>
+            </ul>
+            <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a href="../find-restaurant/index.html" class="feature-row reverse reveal-up">
+          <div class="feature-circle">
+            <img src="../../assets/images/home/card-find.png" alt="Woman using her phone to find a nearby Dine Mind restaurant">
+          </div>
+          <div class="feature-copy">
+            <h2>Find a Restaurant</h2>
+            <p class="feature-sub">Looking for the nearest cafe? Try our restaurant finder</p>
+            <p class="feature-desc">Find the quickest route to a nearby Dine Mind location.</p>
+            <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+        </a>
       </div>
-      <div class="feature-copy">
-        <h2>Find a Restaurant</h2>
-        <p class="feature-sub">Looking for the nearest cafe? Try our restaurant finder</p>
-        <p class="feature-desc">Find the quickest route to a nearby Dine Mind location.</p>
-        <span class="feature-link">Explore <span class="arrow">&rarr;</span></span>
-      </div>
-    </a>
+    </div>
   </section>
-
 
   <!-- ============ OUR STORY ============ -->
   <section class="our-story">
-    <!-- frontend/assets/images/home/story-dish.png -->
-    <img class="story-img reveal-up" src="../../assets/images/home/story-dish.png" alt="Signature dish plated on a dark table">
-    <div class="story-panel reveal-up">
-      <h2>Our Story</h2>
-      <p>Dine Mind started with a simple idea: ordering shouldn't get in the way of the meal. No flagging down a server, no waiting on a printed bill — just scan, order, and enjoy the table.</p>
+    <div class="our-story-inner">
+      <img class="story-img reveal-up" src="../../assets/images/home/story-dish.png" alt="Signature dish plated on a dark table">
+      <div class="story-panel reveal-up">
+        <span class="section-eyebrow" style="text-align:left;">Our Story</span>
+        <h2>The Idea Behind Dine Mind</h2>
+        <p>Dine Mind started with a simple idea: ordering shouldn't get in the way of the meal. No flagging down a server, no waiting on a printed bill — just scan, order, and enjoy the table.</p>
+      </div>
     </div>
   </section>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer" id="contact-us">
-    <div class="footer-columns">
-      <div class="footer-col">
-        <h3>Explore</h3>
-        <a href="../home/index.html">Home</a>
-        <a href="../menu/index.html">Menu</a>
-        <a href="../game/index.html">Game</a>
+    <div class="footer-inner">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../home/index.html">Home</a>
+          <a href="../menu/index.html">Menu</a>
+          <a href="../game/index.html">Game</a>
+        </div>
+        <div class="footer-col">
+          <h3>For Guests</h3>
+          <a href="../quick-join/index.html">Quick Join</a>
+          <a href="../eldercare-quiz/index.html">Eldercare Menu</a>
+          <a href="../bill-split/index.html">Split the Bill</a>
+        </div>
+        <div class="footer-col">
+          <h3>About Us</h3>
+          <a href="#">Our Story</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Terms &amp; Conditions</a>
+        </div>
+        <div class="footer-newsletter">
+          <p>Get the latest from Dine Mind</p>
+          <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="footer-fineprint">By signing up, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
+        </div>
       </div>
-      <div class="footer-col">
-        <h3>For Guests</h3>
-        <a href="../quick-join/index.html">Quick Join</a>
-        <a href="../eldercare-quiz/index.html">Eldercare Menu</a>
-        <a href="../bill-split/index.html">Split the Bill</a>
-      </div>
-      <div class="footer-col">
-        <h3>About Us</h3>
-        <a href="#">Our Story</a>
-        <a href="#">Contact Us</a>
-        <a href="#">Terms &amp; Conditions</a>
-      </div>
-      <div class="footer-newsletter">
-        <p>Get the latest from Dine Mind</p>
-        <form class="newsletter-form" onsubmit="return false;">
-          <input type="email" placeholder="Enter your email address" required>
-          <button type="submit">Subscribe</button>
-        </form>
-        <p class="footer-fineprint">By signing up, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
-      </div>
-    </div>
 
-    <div class="footer-bottom">
-      <img class="footer-logo" src="../../assets/images/home/logo.png" alt="Dine Mind logo">
-      <p>&copy; 2026 Dine Mind. All rights reserved.</p>
-      <div class="footer-social">
-        <a href="#" aria-label="Facebook">f</a>
-        <a href="#" aria-label="Instagram">ig</a>
-        <a href="#" aria-label="X / Twitter">x</a>
+      <div class="footer-bottom">
+        <img class="footer-logo" src="../../assets/images/home/logo.png" alt="Dine Mind logo">
+        <p>&copy; 2026 Dine Mind. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="X / Twitter">x</a>
+        </div>
       </div>
     </div>
   </footer>
-
-  <!--
-    A NOTE ABOUT THE LOGO — using just your one logo.png everywhere now.
-
-    In the nav bar (dark background), a CSS filter in style.css
-    (filter: brightness(0) invert(1)) forces your logo to render pure
-    white, so you don't need a second file. In the footer (light cream
-    background) it shows normally, unfiltered.
-
-    This trick works best if your logo is basically one solid dark
-    color/shape. If your real logo has multiple colors in it, this
-    filter will flatten it all to white — tell me and I'll switch to a
-    proper two-file version instead (logo.png + logo-white.png).
-  -->
 
   <script src="script.js"></script>
 </body>

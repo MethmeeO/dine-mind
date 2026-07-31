@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAV BAR (identical to Home — keep in sync) ============ -->
+  <nav class="site-nav">
+    <a href="../home/index.html" class="nav-logo">
+      <img src="../../assets/images/home/logo.png" alt="Dine Mind">
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="../home/index.html">Home</a>
+      <a href="index.html" class="active">Menu</a>
+      <a href="../quick-join/index.html">Quick Join</a>
+      <a href="../game/index.html">Game</a>
+      <a href="../eldercare-quiz/index.html">Eldercare</a>
+      <a href="../home/index.html#contact-us">Contact Us</a>
+      <a href="../checkout/index.html">Payment</a>
+    </div>
+  </nav>
+
+  <!-- ============ MENU HERO ============ -->
+  <section class="menu-hero">
+    <!-- Dark flatlay background behind the title band.
+         frontend/assets/images/menu/menu-hero-bg.jpg -->
+    <img class="menu-hero-bg" src="../../assets/images/menu/menu-hero-bg.jpg" alt="">
+    <div class="menu-hero-fade"></div>
+    <div class="menu-hero-content">
+      <p class="menu-hero-eyebrow">Dine Mind</p>
+      <h1>Our Menu</h1>
+      <p class="menu-hero-sub">Scan, browse, and add straight to your table's cart.</p>
+    </div>
+  </section>
+   <!-- ============ EXPLODED DISH SHOWCASE ============ -->
+<section class="exploded-showcase">
+  <div class="exploded-showcase-header">
+    <p class="exploded-eyebrow">Signature Dishes</p>
+    <h2>See What's Inside</h2>
+    <p class="exploded-sub">Click a dish to explore every ingredient.</p>
+  </div>
+  <div class="exploded-dish-cards" id="explodedDishCards">
+    <!-- 3 clickable dish cards injected by JS -->
+  </div>
+  <!-- Exploded View Overlay Modal -->
+  <div class="exploded-overlay" id="explodedOverlay" aria-hidden="true">
+    <div class="exploded-overlay-backdrop" id="explodedBackdrop"></div>
+    <div class="exploded-overlay-panel">
+      <button class="exploded-close" id="explodedClose" aria-label="Close">&times;</button>
+      <div class="exploded-canvas" id="explodedCanvas">
+        <!-- dynamically rendered: dish image + exploding ingredient nodes with lines -->
+      </div>
+      <div class="exploded-info-bar" id="explodedInfoBar">
+        <!-- dish name, total weight -->
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- ============ FILTER BAR ============ -->
+  <section class="menu-filters">
+    <div class="menu-search">
+      <input type="text" id="menuSearch" placeholder="Search dishes or drinks…">
+    </div>
+
+    <!-- Category tabs — populated from GET /api/menu/categories, "All" is added in JS -->
+    <div class="menu-tabs" id="menuTabs" role="tablist"></div>
+
+    <!-- Dietary filter pills — ties into the Eldercare / Low Sodium / Low Sugar
+         tags mentioned on the Home page's "Adults" feature card -->
+    <div class="menu-diet-pills" id="menuDietPills">
+      <button class="diet-pill" data-tag="low-sodium">Low Sodium</button>
+      <button class="diet-pill" data-tag="low-sugar">Low Sugar</button>
+      <button class="diet-pill" data-tag="diabetic-friendly">Diabetic Friendly</button>
+      <button class="diet-pill" data-tag="eldercare">Eldercare Friendly</button>
+    </div>
+
+    <!-- Special highlighted feature — links out to the full Eldercare Quiz page -->
+    <a href="../eldercare-quiz/index.html" class="eldercare-banner">
+      <span class="eldercare-banner-icon">✦</span>
+      <span>
+        <strong>Not sure what suits you?</strong>
+        <span class="eldercare-banner-sub">Take our 30-second Eldercare Quiz for a personalized menu.</span>
+      </span>
+      <span class="eldercare-banner-arrow">&rarr;</span>
+    </a>
+  </section>
+
+  <!-- ============ MENU GRID ============ -->
+  <section class="menu-grid-wrap">
+    <div class="menu-grid" id="menuGrid">
+      <!-- Cards injected by script.js. Loading/empty states also handled there. -->
+    </div>
+  </section>
+
+  <!-- ============ ITEM DETAIL MODAL ============ -->
+  <!-- Styled after the ingredient-breakdown Figma reference: dish photo,
+       name, and a right-aligned list of ingredients with connecting lines. -->
+  <div class="item-modal" id="itemModal" aria-hidden="true">
+    <div class="item-modal-backdrop" id="itemModalBackdrop"></div>
+    <div class="item-modal-panel">
+      <button class="item-modal-close" id="itemModalClose" aria-label="Close">&times;</button>
+
+      <div class="item-modal-media">
+        <!-- image set dynamically to ../../assets/images/menu/{item.image} -->
+        <img id="itemModalImg" src="" alt="">
+      </div>
+
+      <div class="item-modal-body">
+        <p class="item-modal-category" id="itemModalCategory"></p>
+        <h2 id="itemModalName"></h2>
+        <p class="item-modal-desc" id="itemModalDesc"></p>
+
+        <div class="item-modal-ingredients">
+          <h3>Ingredients</h3>
+          <ul id="itemModalIngredientList"></ul>
+        </div>
+
+        <p class="item-modal-portion" id="itemModalPortion"></p>
+
+        <div class="item-modal-footer">
+          <span class="item-modal-price" id="itemModalPrice"></span>
+          <button class="btn-add-cart" id="itemModalAddCart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER (identical to Home — keep in sync) ============ -->
+  <footer class="site-footer" id="contact-us">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="../home/index.html">Home</a>
+        <a href="index.html">Menu</a>
+        <a href="../game/index.html">Game</a>
+      </div>
+      <div class="footer-col">
+        <h3>For Guests</h3>
+        <a href="../quick-join/index.html">Quick Join</a>
+        <a href="../eldercare-quiz/index.html">Eldercare Menu</a>
+        <a href="../bill-split/index.html">Split the Bill</a>
+      </div>
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <a href="../home/index.html#contact-us">Our Story</a>
+        <a href="../home/index.html#contact-us">Contact Us</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-newsletter">
+        <p>Get the latest from Dine Mind</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Enter your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="footer-fineprint">By signing up, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <img class="footer-logo" src="../../assets/images/home/logo.png" alt="Dine Mind logo">
+      <p>&copy; 2026 Dine Mind. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="X / Twitter">x</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

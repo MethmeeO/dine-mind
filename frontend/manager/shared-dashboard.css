@@ -1,0 +1,126 @@
+/* Shared look for every manager dashboard page: nav bar, page header, buttons, modal */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.dashboard-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 32px;
+  background: white;
+  border-bottom: 1px solid #E8E0D2;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-mint);
+}
+
+.nav-links { display: flex; gap: 22px; flex: 1; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-subtext);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a.active,
+.nav-links a:hover {
+  color: var(--color-mint);
+  border-bottom-color: var(--color-mint);
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid #E8E0D2;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--color-subtext);
+}
+.logout-btn:hover { border-color: var(--color-mint); color: var(--color-mint); }
+
+.page-content { padding: 32px; max-width: 1100px; margin: 0 auto; }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.page-header h1 { font-family: var(--font-heading); margin: 0; }
+
+.primary-btn {
+  background: var(--color-mint);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.primary-btn:hover { opacity: 0.92; }
+
+.secondary-btn {
+  background: white;
+  border: 1px solid #E8E0D2;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal-card h2 { font-family: var(--font-heading); margin-top: 0; }
+
+.modal-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.modal-card input, .modal-card select, .modal-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #E8E0D2;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  justify-content: flex-end;
+}

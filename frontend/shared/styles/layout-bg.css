@@ -1,0 +1,46 @@
+/* ===========================================================
+   Site-wide background photo layer.
+   Include this file + the 2-line HTML snippet (see below) on ANY
+   page to add the same dark food-table photo behind that page's
+   content — works whether the page itself is light (quick-join,
+   login, manager dashboards) or dark (home, menu, cart, etc.).
+
+   HTML to paste right after <body> on each page:
+
+     <img class="layout-bg-photo" src="PATH/TO/assets/images/home/layout.jpg" alt="">
+     <div class="layout-bg-wash"></div>          <!-- for LIGHT pages -->
+     <!-- or -->
+     <div class="layout-bg-wash layout-bg-wash-dark"></div>  <!-- for DARK pages -->
+
+   Adjust the src path depth to match the page's folder
+   (customer/* and manager/* pages are both 2 folders deep from
+   frontend/, so "../../assets/images/home/layout.jpg" works for both).
+   =========================================================== */
+
+.layout-bg-photo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Default: light wash — use on pages with light/cream content (quick-join,
+   login, manager dashboards) so the photo stays a subtle backdrop and
+   text/cards on top remain fully readable. */
+.layout-bg-wash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(253, 250, 240, 0.88);
+  pointer-events: none;
+}
+
+/* Dark variant — use on pages that already have a dark theme (home, menu,
+   cart, checkout, bill-split, eldercare-quiz, game) so the photo blends
+   into their existing near-black background instead of washing it out. */
+.layout-bg-wash-dark {
+  background: rgba(11, 10, 9, 0.88);
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Mint Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAV BAR ============ -->
+  <nav class="site-nav">
+    <a href="../home/index.html" class="nav-logo">
+      <img src="../../assets/images/home/logo.png" alt="Dine Mind">
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="../home/index.html">Home</a>
+      <a href="../menu/index.html">Menu</a>
+      <a href="../quick-join/index.html">Quick Join</a>
+      <a href="index.html" class="active">Game</a>
+      <a href="../eldercare-quiz/index.html">Eldercare</a>
+    </div>
+  </nav>
+
+  <header class="game-header">
+    <div class="brand-badge">DINE MIND</div>
+    <h1>Mint Match</h1>
+    <p class="tagline">Find the pairs while you wait!</p>
+  </header>
+
+  <!-- ============ MODE SWITCH ============ -->
+  <div class="mode-switch">
+    <button class="mode-btn active" data-mode="solo">Solo</button>
+    <button class="mode-btn" data-mode="war">Group Match</button>
+  </div>
+
+  <div class="game-layout">
+
+    <!-- ============ MAIN BOARD ============ -->
+    <div class="board-panel">
+
+      <!-- Solo scoreboard -->
+      <div class="solo-scoreboard" id="soloScoreboard">
+        <div class="stat"><span class="stat-value" id="moveCount">0</span><span class="stat-label">Moves</span></div>
+        <div class="stat"><span class="stat-value" id="matchCount">0</span><span class="stat-label">Pairs Found</span></div>
+        <div class="stat"><span class="stat-value" id="timer">0:00</span><span class="stat-label">Time</span></div>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <button class="play-btn" id="playBtn">Play</button>
+    </div>
+
+    <!-- ============ WAR MODE PANEL ============ -->
+    <aside class="war-panel" id="warPanel">
+      <h2>War Mode</h2>
+      <p class="war-sub" id="warStatus">Group Competition Activated</p>
+
+      <div class="team-row">
+        <div class="team-chip team-a-chip">Team A</div>
+        <div class="team-chip team-b-chip">Team B</div>
+      </div>
+
+      <div class="team-members" id="teamMembers"><!-- filled by script.js --></div>
+
+      <div class="team-scores">
+        <div class="team-score-box">
+          <span class="team-score-value" id="scoreA">0</span>
+          <span class="team-score-label">Team A</span>
+        </div>
+        <div class="team-score-box">
+          <span class="team-score-value" id="scoreB">0</span>
+          <span class="team-score-label">Team B</span>
+        </div>
+      </div>
+
+      <p class="turn-indicator" id="turnIndicator">Team A's turn</p>
+
+      <button class="start-group-btn" id="startGroupBtn">Start Group Match</button>
+    </aside>
+
+  </div>
+
+  <!-- ============ WIN MODAL ============ -->
+  <div class="win-modal" id="winModal">
+    <div class="win-card">
+      <h2 id="winTitle">You matched them all!</h2>
+      <p id="winDetail"></p>
+      <button class="play-btn" id="playAgainBtn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="../shared-js/session.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

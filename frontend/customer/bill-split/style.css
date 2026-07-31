@@ -1,0 +1,41 @@
+.back-link {
+  background: none; border: none; color: var(--color-subtext);
+  font-size: 13px; cursor: pointer; padding: 0; margin-bottom: 16px;
+}
+h1 { font-family: var(--font-heading); font-size: 22px; margin: 0 0 18px; }
+
+.split-toggle {
+  display: flex;
+  background: #F2EEE4;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.toggle-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 9px;
+  cursor: pointer;
+  color: var(--color-subtext);
+}
+.toggle-btn.active { background: white; color: var(--color-mint); }
+
+.split-card {
+  background: white;
+  border: 1px solid #E8E0D2;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.split-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 6px 0;
+}
+.split-row.name { font-weight: 700; border-bottom: 1px solid #F2EEE4; padding-bottom: 8px; margin-bottom: 4px; }
+.split-row.share { font-weight: 700; color: var(--color-mint); font-size: 16px; }

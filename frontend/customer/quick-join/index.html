@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Join Your Table</title>
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="../../shared/styles/layout-bg.css">
+<link rel="stylesheet" href="../shared-mobile.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <img class="layout-bg-photo" src="../../assets/images/home/layout.jpg" alt="">
+  <div class="layout-bg-wash"></div>
+
+  <div class="join-wrap">
+    <div class="join-card">
+      <h1>Dine Mind</h1>
+      <p class="subtitle">Scan. Order. Savour.</p>
+
+      <div id="errorBox" class="error-box" style="display:none;"></div>
+
+      <form id="joinForm">
+        <label for="tableNumber">Table Number</label>
+        <input type="number" id="tableNumber" required placeholder="e.g. 4" min="1">
+
+        <label for="nickname">Your Nickname</label>
+        <input type="text" id="nickname" required placeholder="e.g. Sam" maxlength="20">
+
+        <button type="submit" class="primary-btn">Join Table</button>
+      </form>
+      <p class="hint">No password needed — just tell us who you are!</p>
+    </div>
+  </div>
+
+  <script src="../shared-js/session.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

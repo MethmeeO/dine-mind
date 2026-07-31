@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Find a Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="../../shared/styles/nav.css">
+<link rel="stylesheet" href="../../shared/styles/layout-bg.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <img class="layout-bg-photo" src="../../assets/images/home/layout.jpg" alt="">
+  <div class="layout-bg-wash layout-bg-wash-dark"></div>
+ 
+  <!-- ============ NAV BAR ============ -->
+ <!-- ============ NAV BAR ============ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="../home/index.html" class="nav-logo">
+        <img src="../../assets/images/home/logo.png" alt="Dine Mind">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../home/index.html">Home</a>
+        <a href="../menu/index.html">Menu</a>
+        <a href="../quick-join/index.html">Quick Join</a>
+        <a href="../game/index.html">Game</a>
+        <a href="../eldercare-quiz/index.html">Eldercare</a>
+        <a href="#">Contact Us</a>
+        <a href="../checkout/index.html">Payment</a>
+      </div>
+    </div>
+  </nav>
+ 
+  <header class="finder-header">
+    <p class="eyebrow">Dine Mind</p>
+    <h1>Find a Restaurant</h1>
+    <p class="subtitle">Looking for the quickest route to a nearby Dine Mind location?</p>
+ 
+    <form id="searchForm" class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by suburb or postcode…">
+      <button type="submit">Search</button>
+    </form>
+    <button id="useLocationBtn" class="use-location-btn">📍 Use my current location</button>
+  </header>
+ 
+  <main class="finder-content">
+    <div id="map" class="map-container"></div>
+ 
+    <div id="locationList" class="location-list"></div>
+  </main>
+ 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

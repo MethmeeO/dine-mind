@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Your Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAV BAR ============ -->
+  <nav class="site-nav">
+    <a href="../home/index.html" class="nav-logo">
+      <img src="../../assets/images/home/logo.png" alt="Dine Mind">
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="../home/index.html">Home</a>
+      <a href="../menu/index.html">Menu</a>
+      <a href="../quick-join/index.html">Quick Join</a>
+      <a href="../game/index.html">Game</a>
+      <a href="../eldercare-quiz/index.html">Eldercare</a>
+    </div>
+  </nav>
+
+  <header class="cart-header">
+    <p class="eyebrow">Dine Mind</p>
+    <h1>Your Cart</h1>
+    <p class="table-info" id="tableInfo"></p>
+  </header>
+
+  <main class="cart-content">
+    <div class="view-toggle">
+      <button id="mineBtn" class="toggle-btn active">My Items</button>
+      <button id="groupBtn" class="toggle-btn">Group Picks</button>
+    </div>
+
+    <div id="mineView">
+      <div id="cartItems"></div>
+      <div id="cartTotals" class="cart-totals"></div>
+    </div>
+
+    <div id="groupView" style="display:none;"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <button id="splitBtn" class="secondary-btn" style="margin-bottom:8px;">Split the Bill</button>
+    <button id="checkoutBtn" class="primary-btn">Checkout</button>
+  </div>
+
+  <script src="../shared-js/session.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
