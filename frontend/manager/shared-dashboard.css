@@ -6,7 +6,35 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
 }
+<<<<<<< HEAD
 
+=======
+ 
+/* Reusable helper: add class="page-background" to <body> on any page,
+   then set background-image on that page's own body rule in its style.css */
+.page-background {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+ 
+/* A dark scrim sits between the photo background and the actual page content,
+   so white/light text and cards stay readable no matter how busy the photo is */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 12, 0.55);
+  z-index: 0;
+  pointer-events: none;
+}
+.dashboard-nav, .page-content, .modal-overlay {
+  position: relative;
+  z-index: 1;
+}
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .dashboard-nav {
   display: flex;
   align-items: center;
@@ -14,16 +42,40 @@ body {
   padding: 16px 32px;
   background: white;
   border-bottom: 1px solid #E8E0D2;
+<<<<<<< HEAD
 }
 
+=======
+  position: relative;
+  flex-wrap: wrap;
+}
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .brand {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 18px;
   color: var(--color-mint);
 }
+<<<<<<< HEAD
 
 .nav-links { display: flex; gap: 22px; flex: 1; }
+=======
+ 
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid #E8E0D2;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+ 
+.nav-links { display: flex; gap: 22px; flex: 1; flex-wrap: wrap; }
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .nav-links a {
   text-decoration: none;
   color: var(--color-subtext);
@@ -31,13 +83,21 @@ body {
   font-weight: 600;
   padding: 6px 0;
   border-bottom: 2px solid transparent;
+<<<<<<< HEAD
+=======
+  white-space: nowrap;
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 }
 .nav-links a.active,
 .nav-links a:hover {
   color: var(--color-mint);
   border-bottom-color: var(--color-mint);
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .logout-btn {
   background: none;
   border: 1px solid #E8E0D2;
@@ -48,17 +108,31 @@ body {
   color: var(--color-subtext);
 }
 .logout-btn:hover { border-color: var(--color-mint); color: var(--color-mint); }
+<<<<<<< HEAD
 
 .page-content { padding: 32px; max-width: 1100px; margin: 0 auto; }
 
+=======
+ 
+.page-content { padding: 32px; max-width: 1100px; margin: 0 auto; }
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+<<<<<<< HEAD
 }
 .page-header h1 { font-family: var(--font-heading); margin: 0; }
 
+=======
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.page-header h1 { font-family: var(--font-heading); margin: 0; }
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .primary-btn {
   background: var(--color-mint);
   color: white;
@@ -70,7 +144,11 @@ body {
   cursor: pointer;
 }
 .primary-btn:hover { opacity: 0.92; }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .secondary-btn {
   background: white;
   border: 1px solid #E8E0D2;
@@ -81,7 +159,11 @@ body {
   cursor: pointer;
   color: var(--color-ink);
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -90,25 +172,43 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 50;
+<<<<<<< HEAD
 }
 
+=======
+  padding: 16px;
+}
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .modal-card {
   background: white;
   border-radius: 16px;
   padding: 28px;
   width: 420px;
+<<<<<<< HEAD
+=======
+  max-width: 100%;
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
   max-height: 85vh;
   overflow-y: auto;
 }
 .modal-card h2 { font-family: var(--font-heading); margin-top: 0; }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .modal-card label {
   display: block;
   font-size: 13px;
   font-weight: 600;
   margin: 14px 0 6px;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .modal-card input, .modal-card select, .modal-card textarea {
   width: 100%;
   padding: 10px 12px;
@@ -117,10 +217,59 @@ body {
   font-size: 14px;
   font-family: inherit;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .modal-actions {
   display: flex;
   gap: 10px;
   margin-top: 22px;
   justify-content: flex-end;
 }
+<<<<<<< HEAD
+=======
+ 
+/* ---------- Responsive breakpoint: phones & narrow tablets ---------- */
+@media (max-width: 768px) {
+  .dashboard-nav { padding: 14px 18px; gap: 12px; }
+ 
+  .nav-toggle { display: block; }
+ 
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    order: 3;
+    background: white;
+    border-top: 1px solid #E8E0D2;
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    padding: 12px 4px;
+    border-bottom: 1px solid #F2EEE4;
+  }
+  .nav-links a.active, .nav-links a:hover {
+    border-bottom: 1px solid #F2EEE4;
+  }
+ 
+  .logout-btn { order: 2; }
+ 
+  .page-content { padding: 18px; }
+ 
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .page-header h1 { font-size: 20px; }
+ 
+  .modal-card { padding: 20px; width: 100%; }
+ 
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-scroll > * { min-width: 560px; }
+}
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee

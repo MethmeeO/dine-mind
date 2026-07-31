@@ -1,4 +1,5 @@
 :root {
+<<<<<<< HEAD
   /* Brand palette: black / shades of black / white / gold.
      Kept the variable name --color-mint (rather than renaming it
      everywhere across every page) so this ONE change updates the
@@ -7,6 +8,11 @@
   --color-mint: #C9A227;
   --color-mint-light: #F7EEDA;
   --color-ink: #1A1A1A;
+=======
+  --color-mint: #1E9E77;
+  --color-mint-light: #E3F5EC;
+  --color-ink: #2C2C2A;
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
   --color-subtext: #6B6A63;
   --color-cream: #FFFDF8;
   --font-heading: 'Playfair Display', serif;

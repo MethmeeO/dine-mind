@@ -2,11 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<<<<<<< HEAD
+=======
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 <title>Dine Mind — Table Rooms</title>
 <link rel="stylesheet" href="../../shared/styles/variables.css">
 <link rel="stylesheet" href="../shared-dashboard.css">
 <link rel="stylesheet" href="style.css">
 </head>
+<<<<<<< HEAD
 <body>
   <nav class="dashboard-nav">
     <div class="brand">Dine Mind</div>
@@ -15,10 +20,22 @@
       <a href="../table-rooms/index.html" class="active">Table Rooms</a>
       <a href="../gamification-studio/index.html">Gamification Studio</a>
       <a href="../eldercare-settings/index.html">ElderCare Settings</a>
+=======
+<body class="page-background">
+  <div class="bg-overlay"></div>
+  <nav class="dashboard-nav">
+    <div class="brand">Dine Mind</div>
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links">
+      <a href="../menu-editor/index.html">Menu Editor</a>
+      <a href="../eldercare-settings/index.html">ElderCare Settings</a>
+      <a href="../table-rooms/index.html" class="active">Table Rooms</a>
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
       <a href="../payments/index.html">Payments &amp; Invoices</a>
     </div>
     <button id="logoutBtn" class="logout-btn">Log Out</button>
   </nav>
+<<<<<<< HEAD
 
   <main class="page-content">
     <div class="page-header">
@@ -45,6 +62,20 @@
     </div>
   </div>
 
+=======
+ 
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Table Rooms</h1>
+      <button id="refreshBtn" class="secondary-btn">Refresh</button>
+    </div>
+    <p class="page-intro">A live-ish view of your tables — refreshes automatically every few seconds.</p>
+ 
+    <div id="tableGrid" class="table-grid"></div>
+  </main>
+ 
+  <script src="../shared-nav.js"></script>
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
   <script src="../../shared/js/api.js"></script>
   <script src="script.js"></script>
 </body>

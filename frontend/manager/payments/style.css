@@ -6,7 +6,11 @@
   border-radius: 20px;
   font-size: 14px;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .invoice-table {
   width: 100%;
   border-collapse: collapse;
@@ -15,7 +19,11 @@
   border-radius: 14px;
   overflow: hidden;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .invoice-table th {
   text-align: left;
   background: var(--color-mint-light);
@@ -24,17 +32,34 @@
   text-transform: uppercase;
   padding: 12px 16px;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .invoice-table td {
   padding: 12px 16px;
   font-size: 14px;
   border-top: 1px solid #F2EEE4;
 }
+<<<<<<< HEAD
 
 .invoice-table tbody tr:hover { background: #FBFAF6; }
 
+=======
+ 
+.invoice-table tbody tr:hover { background: #FBFAF6; }
+ 
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee
 .empty-state {
   text-align: center;
   color: var(--color-subtext);
   padding: 60px 0;
 }
+<<<<<<< HEAD
+=======
+ 
+body.page-background {
+  background-image: url("../../assets/images/manager-bg/payments.jpeg");
+}
+>>>>>>> 8ebe565e44954dca506b03dd72ffc53c0b1eceee

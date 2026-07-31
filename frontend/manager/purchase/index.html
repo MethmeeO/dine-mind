@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dine Mind — Choose Your Plan</title>
+<link rel="stylesheet" href="../../shared/styles/variables.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="purchase-wrap">
+    <div class="purchase-header">
+      <h1>Bring Dine Mind to Your Cafe</h1>
+      <p>Choose a plan to get started — no card required for this demo.</p>
+    </div>
+ 
+    <div class="plan-grid">
+      <div class="plan-card">
+        <h2>Starter</h2>
+        <div class="price">$0<span>/mo</span></div>
+        <ul>
+          <li>Up to 20 menu items</li>
+          <li>ElderCare dietary tags</li>
+          <li>Basic payments ledger</li>
+        </ul>
+        <button class="plan-btn" data-plan="Starter">Get Started</button>
+      </div>
+ 
+      <div class="plan-card featured">
+        <span class="badge">Most Popular</span>
+        <h2>Pro</h2>
+        <div class="price">$29<span>/mo</span></div>
+        <ul>
+          <li>Unlimited menu items</li>
+          <li>ElderCare dietary tags</li>
+          <li>Full payments &amp; invoices</li>
+          <li>MintMatch gamification</li>
+        </ul>
+        <button class="plan-btn" data-plan="Pro">Get Started</button>
+      </div>
+ 
+      <div class="plan-card">
+        <h2>Multi-Location</h2>
+        <div class="price">Contact Us</div>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Multiple cafe locations</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="plan-btn" data-plan="Multi-Location">Contact Sales</button>
+      </div>
+    </div>
+ 
+    <div id="confirmBox" class="confirm-box" style="display:none;">
+      <p><strong id="chosenPlan"></strong> plan selected — let's set up your account.</p>
+      <button id="continueBtn" class="primary-btn">Continue to Account Setup</button>
+    </div>
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
